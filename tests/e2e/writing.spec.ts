@@ -220,3 +220,13 @@ test('jumping to a far chapter lands on its title', async ({ page }) => {
   await page.keyboard.type('Here ')
   expect((await texts(page))[11][0].startsWith('Here ')).toBe(true)
 })
+
+test('typing the instant a project opens keeps letters in order', async ({ page }) => {
+  for (let i = 0; i < 60; i++) {
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+    await load(page, [chapter(`c${i}`, [''])])
+    if (i % 3) await page.waitForTimeout((i * 7) % 40)
+    await page.keyboard.type('Plain')
+    expect(await text(page)).toBe('Plain')
+  }
+})

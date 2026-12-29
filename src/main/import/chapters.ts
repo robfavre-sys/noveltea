@@ -71,7 +71,13 @@ function foldContents(drafts: Draft[]): Draft[] {
 }
 
 function tidyRuns(runs: ImportRun[]): ImportRun[] {
-  const out = runs.map((r) => ({ ...r, text: r.text.replace(/[\t\r\n\u2028\u2029]+/g, ' ').replace(/\u00ad|\ufeff/g, '') }))
+  const out: ImportRun[] = []
+  for (const r of runs) {
+    const text = r.text.replace(/[\t\r\n\u2028\u2029]+/g, ' ').replace(/\u00ad|\ufeff/g, '')
+    const last = out.at(-1)
+    if (last && !last.bold === !r.bold && !last.italic === !r.italic && !last.underline === !r.underline) last.text += text
+    else out.push({ ...r, text })
+  }
   while (out.length && !(out[0].text = out[0].text.trimStart())) out.shift()
   while (out.length && !(out.at(-1)!.text = out.at(-1)!.text.trimEnd())) out.pop()
   return out.filter((r) => r.text)

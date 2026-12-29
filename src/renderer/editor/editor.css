@@ -25,3 +25,4 @@
 .comment { background: var(--comment); }
 .match { background: var(--match); }
 .match.current { background: var(--match-current); }
+@media (max-width: 1180px) { .ProseMirror { --pad: 3.4em; } }

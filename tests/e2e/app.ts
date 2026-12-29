@@ -19,7 +19,8 @@ export const test = base.extend<Fixture>({
     const open: ElectronApplication[] = []
     await use(async (...args) => {
       const app = await _electron.launch({
-        args: [resolve('.'), `--user-data-dir=${join(dir, 'data')}`, ...args], env: { ...process.env, NOVELTEA_DOCUMENTS: dir } as Record<string, string>
+        ...(process.env.NOVELTEA_EXE && { executablePath: resolve(process.env.NOVELTEA_EXE) }),
+        args: [...(process.env.NOVELTEA_EXE ? [] : [resolve('.')]), `--user-data-dir=${join(dir, 'data')}`, ...args], env: { ...process.env, NOVELTEA_DOCUMENTS: dir } as Record<string, string>
       })
       open.push(app)
       const page = await app.firstWindow()

@@ -120,6 +120,15 @@ describe('import', () => {
     const p = await load('a.rtf', String.raw`{\rtf1\ansi{\fonttbl{\f0 Times;}}{\*\generator X;}\pard Caf\'e9 \u8212?\~ok\par\pard {\b Bold}\b0  plain\par}`)
     expect(shape(p)[0].slice(2)).toEqual(['Caf\u00e9 \u2014\u00a0ok', 'Bold plain'])
   })
+  it('reads a file saved by Word in the old .doc format', async () => {
+    const { project } = await importFile('tests/fixtures/word97.doc')
+    expect(project.doc.content).toHaveLength(3)
+    expect(paragraphText(project.doc.content[0].content[1])).toBe('\u201cCaf\u00e9 \u2014 quoted.\u201d')
+  })
+  it('joins neighboring text with the same formatting', async () => {
+    const p = await load('a.rtf', String.raw`{\rtf1 {\b a}{\b b}\u8212? c\par}`)
+    expect(p.doc.content[0].content[0].content!.map((t) => t.text)).toEqual(['ab', '\u2014 c'])
+  })
   it('gives an empty file one empty chapter', async () => {
     expect(shape(await load('a.txt', ''))).toEqual([['chapter', '', '']])
   })

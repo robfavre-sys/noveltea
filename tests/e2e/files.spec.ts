@@ -21,11 +21,14 @@ test('saves on close and reopens the same project, mode and theme', async ({ lau
   expect(await two.page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark')
 })
 
-test('a forced kill loses nothing already saved', async ({ launch }) => {
+test('a forced kill loses nothing already saved', async ({ launch, dir }) => {
   const one = await launch()
+  const file = join(dir, 'NovelTea', 'Untitled.noveltea')
+  const before = readFileSync(file)
   await one.page.keyboard.type('Safe')
   await one.page.keyboard.press('Control+s')
-  await one.page.waitForTimeout(500)
+  expect(await text(one.page)).toBe('Safe')
+  await expect.poll(() => readFileSync(file).equals(before)).toBe(false)
   await one.app.evaluate(({ app }) => app.exit(1)).catch(() => {})
   const two = await launch()
   expect(await text(two.page)).toBe('Safe')

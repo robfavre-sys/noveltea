@@ -18,7 +18,7 @@ async function readBlocks(data: Buffer, ext: string): Promise<Block[]> {
   if (ext === 'doc' && data.subarray(0, 2).toString('latin1') === 'PK') ext = 'docx'
   switch (ext) {
     case 'docx': return docxBlocks(data)
-    case 'doc': return plainBlocks((await new WordExtractor().extract(data)).getBody())
+    case 'doc': return plainBlocks((await new WordExtractor().extract(data)).getBody({ filterUnicode: false }))
     case 'odt': return odtBlocks(data)
     case 'epub': return epubBlocks(data)
     case 'html': case 'htm': return htmlBlocks(decode(data))

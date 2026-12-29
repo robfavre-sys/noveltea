@@ -1,4 +1,4 @@
-import { chapter, prose, test } from './app'
+import { chapter, load, menu, prose, test } from './app'
 
 // Screenshots for checking by eye. They land in .tmp/look.
 test('screens', async ({ page, app }) => {
@@ -21,4 +21,15 @@ test('screens', async ({ page, app }) => {
   await page.getByRole('menuitemradio', { name: 'Reduced blue light' }).click()
   await page.getByRole('menuitem', { name: 'Project settings' }).click()
   await snap('reduced-settings')
+})
+
+test('editing and narrow screens', async ({ page, app }) => {
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setContentSize(1000, 700))
+  await load(page, [chapter('a', [prose(300)]), chapter('b', [prose(200, 3)])], 'named')
+  await menu(page, 'Reduced blue light')
+  await menu(page, 'Editing')
+  await page.locator('.ProseMirror p').first().dblclick({ position: { x: 120, y: 12 } })
+  await page.getByRole('button', { name: 'Comment', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Comment', exact: true }).fill('Too slow here?')
+  await page.screenshot({ path: '.tmp/look/editing-narrow.png' })
 })

@@ -53,9 +53,16 @@ export class Editor {
       handlePaste: () => this.mode === 'editing',
       handleDrop: () => this.mode === 'editing',
       handleDOMEvents: {
-        beforeinput: (_, e) => {
-          if (this.mode === 'editing' || e.inputType.startsWith('history')) e.preventDefault()
-          return this.mode === 'editing'
+        beforeinput: (view, e) => {
+          if (this.mode === 'editing' || e.inputType.startsWith('history')) {
+            e.preventDefault()
+            return true
+          }
+          // Typed text goes straight into the document. Reading it back from the page can misplace the caret just after focus.
+          if (e.inputType !== 'insertText' || !e.data || e.isComposing || view.composing) return false
+          e.preventDefault()
+          view.dispatch(view.state.tr.insertText(e.data).scrollIntoView())
+          return true
         },
         cut: (_, e) => {
           if (this.mode !== 'editing') return false
