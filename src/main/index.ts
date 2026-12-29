@@ -2,6 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, type FileFilter } from 'elec
 import { readFileSync } from 'node:fs'
 import { rename } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
+import type { WindowAction } from '../shared/api'
 import { buildManuscript } from '../shared/manuscript'
 import { newProject, type ExportFormat, type ExportRange, type OpenedProject, type Project, type SaveResult, type Theme, type VersionInfo } from '../shared/types'
 import { exportManuscript, printManuscript } from './export'
@@ -222,7 +223,8 @@ function handlers(): void {
     win?.setBackgroundColor(BACKGROUND[theme])
     void saveState()
   })
-  ipcMain.on('window', (_, action: string) => {
+  ipcMain.on('window', (_, action: WindowAction) => {
+    if (action === 'cut' || action === 'copy' || action === 'paste') return win?.webContents[action]()
     if (action === 'minimize') win?.minimize()
     else if (action === 'close') win?.close()
     else if (win?.isMaximized()) win.unmaximize()

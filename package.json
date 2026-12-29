@@ -5,7 +5,16 @@
   "author": "NovelTea",
   "private": true,
   "main": "out/main/index.js",
-  "scripts": {},
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "build": "electron-vite build",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "installer": "npm run assets && npm run build && node scripts/licenses.mjs && electron-builder --win nsis --publish never"
+  },
   "devDependencies": {
     "@fontsource-variable/epunda-slab": "^6.0.0",
     "@playwright/test": "^1.66.1",
@@ -39,5 +48,47 @@
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "word-extractor": "^1.0.4"
+  },
+  "build": {
+    "appId": "com.noveltea.app",
+    "productName": "NovelTea",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/licenses.txt",
+        "to": "licenses.txt"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "fileAssociations": [
+      {
+        "ext": "noveltea",
+        "name": "NovelTea project",
+        "description": "NovelTea project",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "NovelTea-Setup-${version}.${ext}",
+      "shortcutName": "NovelTea"
+    }
   }
 }

@@ -1,0 +1,27 @@
+.scroller { overflow: auto; overflow-anchor: none; height: 100%; scrollbar-color: var(--rule) transparent; }
+.page-column { width: fit-content; margin: 0 auto; background: var(--page); box-shadow: 0 0 4px var(--shadow); height: max-content; min-height: 100%; align-self: start; }
+.ProseMirror { --pad: 5em; --slack: 3em; box-sizing: content-box; width: calc(var(--measure) + var(--slack)); padding: 0 calc(var(--pad) - var(--slack)) 40vh var(--pad); outline: none; white-space: pre-wrap; overflow-wrap: anywhere; position: relative; font-size: var(--size); line-height: var(--leading); color: var(--text); caret-color: var(--text); font-variant-ligatures: none; }
+.ProseMirror:focus-visible { outline: none; }
+/* Unusually wide lines run into the margin instead of wrapping, so the text box is wider than the measure. */
+.ProseMirror p { margin: 0; text-indent: 2.5em; min-height: 1lh; }
+.ProseMirror p.center { text-align: center; text-indent: 0; padding-right: var(--slack); }
+.page-break, .chapter-start, .chapter-end { display: block; text-indent: 0; text-align: left; font-weight: normal; font-style: normal; text-decoration: none; user-select: none; cursor: default; position: relative; margin-right: var(--slack); }
+.center .page-break { margin-right: 0; }
+/* Off-screen chapters are not drawn. Their height is known exactly from the line and page counts, so scrolling stays steady. */
+.ProseMirror section { content-visibility: auto; contain-intrinsic-height: auto calc((var(--lines) * var(--leading) + var(--pages) * 6.08 + 7.68) * var(--size)); margin: 0 calc(var(--slack) - var(--pad)) 0 calc(-1 * var(--pad)); padding: 0 calc(var(--pad) - var(--slack)) 0 var(--pad); }
+.page-number { display: block; text-align: right; line-height: 1; padding: 1.4em 0; color: var(--quiet); font-size: 0.8em; }
+.page-rule { display: block; height: 1px; background: var(--rule); margin: 0 calc(-1 * var(--pad)); }
+.chapter-title { text-align: center; line-height: 1.4; padding: 2.2em 0 2.8em; font-size: 1.2em; overflow-wrap: anywhere; white-space: normal; }
+.font-times { --measure: 29.5em; font-family: 'Times New Roman', serif; }
+.font-arial { --measure: 32.5em; font-family: Arial, sans-serif; }
+.font-courier { --measure: 39.1em; font-family: 'Courier New', monospace; }
+.size-standard { --size: 20px; }
+.size-large { --size: 24px; }
+.size-xlarge { --size: 28px; }
+.mode-writing { --leading: 2; }
+.mode-editing { --leading: 1.2; }
+.misspelled { text-decoration: underline wavy #d3312b; text-decoration-skip-ink: none; text-underline-offset: 3px; }
+.mode-editing .misspelled { text-decoration: none; }
+.comment { background: var(--comment); }
+.match { background: var(--match); }
+.match.current { background: var(--match-current); }

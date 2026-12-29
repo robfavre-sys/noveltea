@@ -1,6 +1,6 @@
 import type { ExportFormat, ExportRange, OpenedProject, Project, SaveResult, Theme, VersionInfo } from './types'
 
-export type WindowAction = 'minimize' | 'maximize' | 'close'
+export type WindowAction = 'minimize' | 'maximize' | 'close' | 'cut' | 'copy' | 'paste'
 export type Unsubscribe = () => void
 
 export type Api = {
